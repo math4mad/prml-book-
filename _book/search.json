@@ -1,0 +1,332 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Pattern Recognition and Machine Learning",
+    "section": "",
+    "text": "1 Pattern Recognition and Machine Learning\nPersonal study notes and implementations following the structure of Pattern Recognition and Machine Learning.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pattern Recognition and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#contents",
+    "href": "index.html#contents",
+    "title": "Pattern Recognition and Machine Learning",
+    "section": "1.1 Contents",
+    "text": "1.1 Contents\nThe chapters are organized according to the book’s chapter structure.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pattern Recognition and Machine Learning</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction/index.html",
+    "href": "chapters/01-introduction/index.html",
+    "title": "2  Introduction",
+    "section": "",
+    "text": "2.1 Machine Learning\nWe will derivate some equatios\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduction/index.html#learning-problems",
+    "href": "chapters/01-introduction/index.html#learning-problems",
+    "title": "2  Introduction",
+    "section": "2.2 Learning Problems",
+    "text": "2.2 Learning Problems\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-probability-distributions/index.html",
+    "href": "chapters/02-probability-distributions/index.html",
+    "title": "3  Probability Distributions",
+    "section": "",
+    "text": "3.1 Binary Variables\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-probability-distributions/index.html#multivariate-gaussian",
+    "href": "chapters/02-probability-distributions/index.html#multivariate-gaussian",
+    "title": "3  Probability Distributions",
+    "section": "3.2 Multivariate Gaussian",
+    "text": "3.2 Multivariate Gaussian\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Probability Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-linear-models-for-regression/index.html",
+    "href": "chapters/03-linear-models-for-regression/index.html",
+    "title": "4  Linear Models for Regression",
+    "section": "",
+    "text": "4.1 Linear Basis Functions\nwe talk about linear regression\nAlthough a regression model may be nonlinear in the input x, it can remain linear in a set of basis functions \\phi_j(x). A linear basis-function model has the form\ny(x, \\mathbf{w}) = \\sum_{j=0}^{M-1} w_j \\phi_j(x)\n               = \\mathbf{w}^\\mathsf{T}\\boldsymbol{\\phi}(x),\nwhere \\phi_0(x)=1 is often used as a bias basis function and \\boldsymbol{\\phi}(x) = (\\phi_0(x), \\ldots, \\phi_{M-1}(x))^\\mathsf{T}.\nA useful choice is a set of Gaussian basis functions:\n\\phi_j(x) = \\exp\\left(-\\frac{(x-\\mu_j)^2}{2s^2}\\right),\n\\qquad j=1,\\ldots,M-1,\nwhere \\mu_j is the centre of the jth basis function and s controls its width. The model is linear in the weights w_j, even though each Gaussian basis function is nonlinear in x.\nThe effect of the width parameter is shown below. All six basis functions have the same centre \\mu=0, but different values of s. The dashed line marks a common threshold level.\nCode\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.linspace(-4, 4, 600)\nmu = 0\nwidths = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0]\nthreshold = 0.5\n\nfig, axes = plt.subplots(3, 2, figsize=(6, 10), sharex=True, sharey=True)\n\nfor axis, width in zip(axes.flat, widths):\n    basis_value = np.exp(-((x - mu) ** 2) / (2 * width**2))\n    axis.plot(x, basis_value, color=\"#176b87\", linewidth=2)\n    axis.axhline(threshold, color=\"#d95f02\", linestyle=\"--\", linewidth=1.5)\n    axis.axvline(mu, color=\"#555555\", linestyle=\":\", linewidth=1)\n    axis.set_title(f\"$s={width}$\")\n    axis.set_ylim(0, 1.05)\n    axis.grid(alpha=0.2)\n\nfor axis in axes[1, :]:\n    axis.set_xlabel(\"$x$\")\nfor axis in axes[:, 0]:\n    axis.set_ylabel(r\"$\\phi(x)$\")\n\nfig.suptitle(r\"Gaussian basis functions with fixed centre $\\mu=0$\", y=1.02)\nfig.tight_layout()\nplt.show()\nAs s increases, the basis function becomes wider and changes more gradually around its centre. The threshold is therefore crossed farther from \\mu for larger values of s.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Linear Models for Regression</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-linear-models-for-regression/index.html#bayesian-linear-regression",
+    "href": "chapters/03-linear-models-for-regression/index.html#bayesian-linear-regression",
+    "title": "4  Linear Models for Regression",
+    "section": "4.2 Bayesian Linear Regression",
+    "text": "4.2 Bayesian Linear Regression\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Linear Models for Regression</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-linear-models-for-classification/index.html",
+    "href": "chapters/04-linear-models-for-classification/index.html",
+    "title": "5  Linear Models for Classification",
+    "section": "",
+    "text": "5.1 Discriminant Functions\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Linear Models for Classification</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-linear-models-for-classification/index.html#probabilistic-generative-models",
+    "href": "chapters/04-linear-models-for-classification/index.html#probabilistic-generative-models",
+    "title": "5  Linear Models for Classification",
+    "section": "5.2 Probabilistic Generative Models",
+    "text": "5.2 Probabilistic Generative Models\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Linear Models for Classification</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-neural-networks/index.html",
+    "href": "chapters/05-neural-networks/index.html",
+    "title": "6  Neural Networks",
+    "section": "",
+    "text": "6.1 Feed-forward Networks\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Neural Networks</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-neural-networks/index.html#error-backpropagation",
+    "href": "chapters/05-neural-networks/index.html#error-backpropagation",
+    "title": "6  Neural Networks",
+    "section": "6.2 Error Backpropagation",
+    "text": "6.2 Error Backpropagation\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Neural Networks</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-kernel-methods/index.html",
+    "href": "chapters/06-kernel-methods/index.html",
+    "title": "7  Kernel Methods",
+    "section": "",
+    "text": "7.1 Dual Representations\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Kernel Methods</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-kernel-methods/index.html#kernel-functions",
+    "href": "chapters/06-kernel-methods/index.html#kernel-functions",
+    "title": "7  Kernel Methods",
+    "section": "7.2 Kernel Functions",
+    "text": "7.2 Kernel Functions\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Kernel Methods</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-sparse-kernel-machines/index.html",
+    "href": "chapters/07-sparse-kernel-machines/index.html",
+    "title": "8  Sparse Kernel Machines",
+    "section": "",
+    "text": "8.1 Maximum Margin Classifiers\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Sparse Kernel Machines</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-sparse-kernel-machines/index.html#relevance-vector-machines",
+    "href": "chapters/07-sparse-kernel-machines/index.html#relevance-vector-machines",
+    "title": "8  Sparse Kernel Machines",
+    "section": "8.2 Relevance Vector Machines",
+    "text": "8.2 Relevance Vector Machines\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Sparse Kernel Machines</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-graphical-models/index.html",
+    "href": "chapters/08-graphical-models/index.html",
+    "title": "9  Graphical Models",
+    "section": "",
+    "text": "9.1 Bayesian Networks\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Graphical Models</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-graphical-models/index.html#markov-random-fields",
+    "href": "chapters/08-graphical-models/index.html#markov-random-fields",
+    "title": "9  Graphical Models",
+    "section": "9.2 Markov Random Fields",
+    "text": "9.2 Markov Random Fields\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Graphical Models</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-mixture-models-and-em/index.html",
+    "href": "chapters/09-mixture-models-and-em/index.html",
+    "title": "10  Mixture Models and EM",
+    "section": "",
+    "text": "10.1 K-means Clustering\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Mixture Models and EM</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-mixture-models-and-em/index.html#expectation-maximization",
+    "href": "chapters/09-mixture-models-and-em/index.html#expectation-maximization",
+    "title": "10  Mixture Models and EM",
+    "section": "10.2 Expectation-Maximization",
+    "text": "10.2 Expectation-Maximization\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Mixture Models and EM</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-approximate-inference/index.html",
+    "href": "chapters/10-approximate-inference/index.html",
+    "title": "11  Approximate Inference",
+    "section": "",
+    "text": "11.1 Variational Inference\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Approximate Inference</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-approximate-inference/index.html#variational-mixtures",
+    "href": "chapters/10-approximate-inference/index.html#variational-mixtures",
+    "title": "11  Approximate Inference",
+    "section": "11.2 Variational Mixtures",
+    "text": "11.2 Variational Mixtures\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Approximate Inference</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-sampling-methods/index.html",
+    "href": "chapters/11-sampling-methods/index.html",
+    "title": "12  Sampling Methods",
+    "section": "",
+    "text": "12.1 Basic Sampling Algorithms\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Sampling Methods</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-sampling-methods/index.html#markov-chain-monte-carlo",
+    "href": "chapters/11-sampling-methods/index.html#markov-chain-monte-carlo",
+    "title": "12  Sampling Methods",
+    "section": "12.2 Markov Chain Monte Carlo",
+    "text": "12.2 Markov Chain Monte Carlo\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Sampling Methods</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/12-continuous-latent-variables/index.html",
+    "href": "chapters/12-continuous-latent-variables/index.html",
+    "title": "13  Continuous Latent Variables",
+    "section": "",
+    "text": "13.1 Principal Component Analysis\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Continuous Latent Variables</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/12-continuous-latent-variables/index.html#probabilistic-pca",
+    "href": "chapters/12-continuous-latent-variables/index.html#probabilistic-pca",
+    "title": "13  Continuous Latent Variables",
+    "section": "13.2 Probabilistic PCA",
+    "text": "13.2 Probabilistic PCA\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Continuous Latent Variables</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/13-sequential-data/index.html",
+    "href": "chapters/13-sequential-data/index.html",
+    "title": "14  Sequential Data",
+    "section": "",
+    "text": "14.1 Markov Models\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Sequential Data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/13-sequential-data/index.html#hidden-markov-models",
+    "href": "chapters/13-sequential-data/index.html#hidden-markov-models",
+    "title": "14  Sequential Data",
+    "section": "14.2 Hidden Markov Models",
+    "text": "14.2 Hidden Markov Models\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Sequential Data</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/14-combining-models/index.html",
+    "href": "chapters/14-combining-models/index.html",
+    "title": "15  Combining Models",
+    "section": "",
+    "text": "15.1 Mixture of Experts\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Combining Models</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/14-combining-models/index.html#boosting",
+    "href": "chapters/14-combining-models/index.html#boosting",
+    "title": "15  Combining Models",
+    "section": "15.2 Boosting",
+    "text": "15.2 Boosting\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Combining Models</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/15-appendix-sympy/index.html",
+    "href": "chapters/15-appendix-sympy/index.html",
+    "title": "16  Sympy Basic",
+    "section": "",
+    "text": "16.1 Function Expresssion\nThis chapter contains notes, derivations, examples, and exercises.\nAdd chapter notes here.",
+    "crumbs": [
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Sympy Basic</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/15-appendix-sympy/index.html#boosting",
+    "href": "chapters/15-appendix-sympy/index.html#boosting",
+    "title": "16  Combining Models",
+    "section": "16.2 Boosting",
+    "text": "16.2 Boosting\nAdd mathematical derivations and implementation examples here.",
+    "crumbs": [
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Combining Models</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/15-appendix-sympy/index.html#statisics-expression",
+    "href": "chapters/15-appendix-sympy/index.html#statisics-expression",
+    "title": "16  Sympy Basic",
+    "section": "16.2 Statisics Expression",
+    "text": "16.2 Statisics Expression\nAdd mathematical derivations and implementation examples here. ### 15.3.1 Max Likelihood Estimation\nbased on this paper :Introduction to Maximum Likelihood Estimation\n\n16.2.0.1 Likelihood Expression of gaussian distribution\nbelow is a function of 5 data points expression\n\n\nCode\nimport sympy as sy\nn = sy.Integer(5)\ni = sy.symbols(\"i\", integer=True)\nx = sy.IndexedBase(\"x\")\n\nmu = sy.Symbol(\"mu\", real=True)\nsigma = sy.Symbol(\"sigma\", positive=True)\n\nnormal_density = (\n    sy.exp(-(x[i] - mu)**2 / (2 * sigma**2))\n    / (sy.sqrt(2 * sy.pi) * sigma)\n)\n\nlikelihood = sy.Product(\n    normal_density,\n    (i, 1, n),\n)\n\nlikelihood\n\n\n\\displaystyle \\prod_{i=1}^{5} \\frac{\\sqrt{2} e^{- \\frac{\\left(- \\mu + {x}_{i}\\right)^{2}}{2 \\sigma^{2}}}}{2 \\sqrt{\\pi} \\sigma}\n\n\nWe can also define the normal density as a reusable function:\n\n\nCode\ndef normal_density_function(value, mean, std):\n    \"\"\"Probability density of a normal random variable.\"\"\"\n    return sy.exp(-(value - mean)**2 / (2 * std**2)) / (\n        sy.sqrt(2 * sy.pi) * std\n    )\n\n\ngaussian_distribution = sy.Product(\n    normal_density_function(x[i], mu, sigma),\n    (i, 1, n),\n)\n\ngaussian_distribution\n\n\n\\displaystyle \\prod_{i=1}^{5} \\frac{\\sqrt{2} e^{- \\frac{\\left(- \\mu + {x}_{i}\\right)^{2}}{2 \\sigma^{2}}}}{2 \\sqrt{\\pi} \\sigma}\n\n\nFor a one-parameter normal distribution with fixed standard deviation:\n\n\nCode\none_parameter_distribution = normal_density_function(x[i], mu, 1)\none_parameter_distribution\n\n\n\\displaystyle \\frac{\\sqrt{2} e^{- \\frac{\\left(- \\mu + {x}_{i}\\right)^{2}}{2}}}{2 \\sqrt{\\pi}}\n\n\nFor a probability distribution, we can first fix mu and sigma, then return a function that accepts a set of observations and computes their likelihood:\n\n\nCode\ndef gaussian_likelihood(mean, std):\n    \"\"\"Return a likelihood function for fixed normal parameters.\"\"\"\n    def likelihood_for_data(data):\n        return sy.prod(\n            normal_density_function(value, mean, std)\n            for value in data\n        )\n\n    return likelihood_for_data\n\n\ndata = sy.symbols(\"x_1:6\")\nlikelihood_for_normal = gaussian_likelihood(mu, sigma)\nlikelihood_for_normal(data)\n\n\n\\displaystyle \\frac{\\sqrt{2} e^{- \\frac{\\left(- \\mu + x_{1}\\right)^{2}}{2 \\sigma^{2}}} e^{- \\frac{\\left(- \\mu + x_{2}\\right)^{2}}{2 \\sigma^{2}}} e^{- \\frac{\\left(- \\mu + x_{3}\\right)^{2}}{2 \\sigma^{2}}} e^{- \\frac{\\left(- \\mu + x_{4}\\right)^{2}}{2 \\sigma^{2}}} e^{- \\frac{\\left(- \\mu + x_{5}\\right)^{2}}{2 \\sigma^{2}}}}{8 \\pi^{\\frac{5}{2}} \\sigma^{5}}\n\n\nHere, gaussian_likelihood(mu, sigma) creates a function with the parameters fixed. Calling the returned function with data evaluates the product of the normal densities for those observations.\nwith detail number\n\n\nCode\nn = sy.Integer(5)\ni = sy.symbols(\"i\", integer=True)\nx = sy.IndexedBase(\"x\")\n\nmu = sy.Symbol(\"mu\", real=True)\nsigma = sy.Symbol(\"sigma\", positive=True)\n\nlog_likelihood = sy.Sum(\n    -sy.log(sigma)\n    - sy.log(2 * sy.pi) / 2\n    - (x[i] - mu)**2 / (2 * sigma**2),\n    (i, 1, n),\n)\n\n#expanded_log_likelihood = sy.expand(log_likelihood.function)\n#expanded_log_likelihood\nlog_likelihood\n\n\n\\displaystyle \\sum_{i=1}^{5} \\left(- \\log{\\left(\\sigma \\right)} - \\frac{\\log{\\left(2 \\pi \\right)}}{2} - \\frac{\\left(- \\mu + {x}_{i}\\right)^{2}}{2 \\sigma^{2}}\\right)\n\n\nTo combine terms that repeat over the summation index, sum the expanded summand and simplify the result:\n\n\nCode\n# combined_log_likelihood = sy.simplify(\n#     sy.summation(expanded_log_likelihood, (i, 1, n))\n# )\n# combined_log_likelihood\n\n\nusing abstract number of n\n\n\nCode\nn2 = sy.Symbol(\"n\", integer=True, positive=True)\n\nlog_likelihood_n = sy.Sum(\n    -sy.log(sigma)\n    - sy.log(2 * sy.pi) / 2\n    - (x[i] - mu)**2 / (2 * sigma**2),\n    (i, 1, n2),\n)\n\nlog_likelihood_n\n\n\n\\displaystyle \\sum_{i=1}^{n} \\left(- \\log{\\left(\\sigma \\right)} - \\frac{\\log{\\left(2 \\pi \\right)}}{2} - \\frac{\\left(- \\mu + {x}_{i}\\right)^{2}}{2 \\sigma^{2}}\\right)",
+    "crumbs": [
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Sympy Basic</span>"
+    ]
+  }
+]

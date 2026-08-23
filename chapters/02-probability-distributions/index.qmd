@@ -1,0 +1,11 @@
+# Probability Distributions
+
+This chapter contains notes, derivations, examples, and exercises.
+
+## Binary Variables
+
+Add chapter notes here.
+
+## Multivariate Gaussian
+
+Add mathematical derivations and implementation examples here.

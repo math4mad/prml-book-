@@ -1,0 +1,11 @@
+# Kernel Methods
+
+This chapter contains notes, derivations, examples, and exercises.
+
+## Dual Representations
+
+Add chapter notes here.
+
+## Kernel Functions
+
+Add mathematical derivations and implementation examples here.

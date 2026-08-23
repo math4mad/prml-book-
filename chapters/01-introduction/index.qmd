@@ -1,0 +1,11 @@
+# Introduction
+
+We will  derivate some  equatios 
+
+## Machine Learning
+
+Add chapter notes here.
+
+## Learning Problems
+
+Add mathematical derivations and implementation examples here.

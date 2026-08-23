@@ -1,0 +1,71 @@
+# Linear Models for Regression
+
+we talk about  linear regression
+
+## Linear Basis Functions
+
+Although a regression model may be nonlinear in the input $x$, it can remain
+linear in a set of basis functions $\phi_j(x)$. A linear basis-function model
+has the form
+
+$$
+y(x, \mathbf{w}) = \sum_{j=0}^{M-1} w_j \phi_j(x)
+			   = \mathbf{w}^\mathsf{T}\boldsymbol{\phi}(x),
+$$
+
+where $\phi_0(x)=1$ is often used as a bias basis function and
+$\boldsymbol{\phi}(x) = (\phi_0(x), \ldots, \phi_{M-1}(x))^\mathsf{T}$.
+
+A useful choice is a set of Gaussian basis functions:
+
+$$
+\phi_j(x) = \exp\left(-\frac{(x-\mu_j)^2}{2s^2}\right),
+\qquad j=1,\ldots,M-1,
+$$
+
+where $\mu_j$ is the centre of the $j$th basis function and $s$ controls its
+width. The model is linear in the weights $w_j$, even though each Gaussian
+basis function is nonlinear in $x$.
+
+The effect of the width parameter is shown below. All six basis functions have
+the same centre $\mu=0$, but different values of $s$. The dashed line marks
+a common threshold level.
+
+```{python}
+import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.linspace(-4, 4, 600)
+mu = 0
+widths = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0]
+threshold = 0.5
+
+fig, axes = plt.subplots(3, 2, figsize=(6, 10), sharex=True, sharey=True)
+
+for axis, width in zip(axes.flat, widths):
+    basis_value = np.exp(-((x - mu) ** 2) / (2 * width**2))
+    axis.plot(x, basis_value, color="#176b87", linewidth=2)
+    axis.axhline(threshold, color="#d95f02", linestyle="--", linewidth=1.5)
+    axis.axvline(mu, color="#555555", linestyle=":", linewidth=1)
+    axis.set_title(f"$s={width}$")
+    axis.set_ylim(0, 1.05)
+    axis.grid(alpha=0.2)
+
+for axis in axes[1, :]:
+	axis.set_xlabel("$x$")
+for axis in axes[:, 0]:
+	axis.set_ylabel(r"$\phi(x)$")
+
+fig.suptitle(r"Gaussian basis functions with fixed centre $\mu=0$", y=1.02)
+fig.tight_layout()
+plt.show()
+```
+
+As $s$ increases, the basis function becomes wider and changes more gradually
+around its centre. The threshold is therefore crossed farther from $\mu$ for
+larger values of $s$.
+
+
+## Bayesian Linear Regression
+
+Add mathematical derivations and implementation examples here.

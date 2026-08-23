@@ -1,0 +1,11 @@
+# Sparse Kernel Machines
+
+This chapter contains notes, derivations, examples, and exercises.
+
+## Maximum Margin Classifiers
+
+Add chapter notes here.
+
+## Relevance Vector Machines
+
+Add mathematical derivations and implementation examples here.

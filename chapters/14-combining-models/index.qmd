@@ -1,0 +1,11 @@
+# Combining Models
+
+This chapter contains notes, derivations, examples, and exercises.
+
+## Mixture of Experts
+
+Add chapter notes here.
+
+## Boosting
+
+Add mathematical derivations and implementation examples here.

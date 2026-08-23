@@ -1,0 +1,11 @@
+# Sequential Data
+
+This chapter contains notes, derivations, examples, and exercises.
+
+## Markov Models
+
+Add chapter notes here.
+
+## Hidden Markov Models
+
+Add mathematical derivations and implementation examples here.

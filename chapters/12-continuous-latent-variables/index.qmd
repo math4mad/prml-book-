@@ -1,0 +1,11 @@
+# Continuous Latent Variables
+
+This chapter contains notes, derivations, examples, and exercises.
+
+## Principal Component Analysis
+
+Add chapter notes here.
+
+## Probabilistic PCA
+
+Add mathematical derivations and implementation examples here.

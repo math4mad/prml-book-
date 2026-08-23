@@ -1,0 +1,35 @@
+project:
+  type: book
+
+book:
+  title: "Pattern Recognition and Machine Learning"
+  author: "Lunar Cheung"
+  chapters:
+    - index.qmd
+    - chapters/01-introduction/index.qmd
+    - chapters/02-probability-distributions/index.qmd
+    - chapters/03-linear-models-for-regression/index.qmd
+    - chapters/04-linear-models-for-classification/index.qmd
+    - chapters/05-neural-networks/index.qmd
+    - chapters/06-kernel-methods/index.qmd
+    - chapters/07-sparse-kernel-machines/index.qmd
+    - chapters/08-graphical-models/index.qmd
+    - chapters/09-mixture-models-and-em/index.qmd
+    - chapters/10-approximate-inference/index.qmd
+    - chapters/11-sampling-methods/index.qmd
+    - chapters/12-continuous-latent-variables/index.qmd
+    - chapters/13-sequential-data/index.qmd
+    - chapters/14-combining-models/index.qmd
+    - chapters/15-appendix-sympy/index.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    code-fold: true
+    html-math-method: katex
+
+execute:
+  freeze: auto

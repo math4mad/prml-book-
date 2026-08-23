@@ -1,0 +1,11 @@
+# Approximate Inference
+
+This chapter contains notes, derivations, examples, and exercises.
+
+## Variational Inference
+
+Add chapter notes here.
+
+## Variational Mixtures
+
+Add mathematical derivations and implementation examples here.

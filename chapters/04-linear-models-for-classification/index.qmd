@@ -1,0 +1,11 @@
+# Linear Models for Classification
+
+This chapter contains notes, derivations, examples, and exercises.
+
+## Discriminant Functions
+
+Add chapter notes here.
+
+## Probabilistic Generative Models
+
+Add mathematical derivations and implementation examples here.

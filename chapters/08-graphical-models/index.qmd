@@ -1,0 +1,11 @@
+# Graphical Models
+
+This chapter contains notes, derivations, examples, and exercises.
+
+## Bayesian Networks
+
+Add chapter notes here.
+
+## Markov Random Fields
+
+Add mathematical derivations and implementation examples here.

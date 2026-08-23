@@ -1,0 +1,134 @@
+# Sympy Basic
+
+This chapter contains notes, derivations, examples, and exercises.
+
+##  Function  Expresssion
+
+Add chapter notes here.
+
+##  Statisics Expression
+
+Add mathematical derivations and implementation examples here.
+###  15.3.1  Max  Likelihood  Estimation
+
+ based on this  paper :[Introduction to Maximum Likelihood Estimation](https://spia.uga.edu/faculty_pages/rbakker/pols8501/MLENotes1a.pdf)
+
+####  Likelihood Expression of gaussian distribution
+
+
+below is  a function of 5 data points  expression 
+```{python}
+import sympy as sy
+n = sy.Integer(5)
+i = sy.symbols("i", integer=True)
+x = sy.IndexedBase("x")
+
+mu = sy.Symbol("mu", real=True)
+sigma = sy.Symbol("sigma", positive=True)
+
+normal_density = (
+    sy.exp(-(x[i] - mu)**2 / (2 * sigma**2))
+    / (sy.sqrt(2 * sy.pi) * sigma)
+)
+
+likelihood = sy.Product(
+    normal_density,
+    (i, 1, n),
+)
+
+likelihood
+```
+
+We can also define the normal density as a reusable function:
+
+```{python}
+def normal_density_function(value, mean, std):
+    """Probability density of a normal random variable."""
+    return sy.exp(-(value - mean)**2 / (2 * std**2)) / (
+        sy.sqrt(2 * sy.pi) * std
+    )
+
+
+gaussian_distribution = sy.Product(
+    normal_density_function(x[i], mu, sigma),
+    (i, 1, n),
+)
+
+gaussian_distribution
+```
+
+For a one-parameter normal distribution with fixed standard deviation:
+
+```{python}
+one_parameter_distribution = normal_density_function(x[i], mu, 1)
+one_parameter_distribution
+```
+
+For a probability distribution, we can first fix `mu` and `sigma`, then return
+a function that accepts a set of observations and computes their likelihood:
+
+```{python}
+def gaussian_likelihood(mean, std):
+    """Return a likelihood function for fixed normal parameters."""
+    def likelihood_for_data(data):
+        return sy.prod(
+            normal_density_function(value, mean, std)
+            for value in data
+        )
+
+    return likelihood_for_data
+
+
+data = set(sy.symbols("x_1:6"))
+likelihood_for_normal = gaussian_likelihood(mu, sigma)
+likelihood_for_normal(data)
+```
+
+Here, `gaussian_likelihood(mu, sigma)` creates a function with the parameters
+fixed. Calling the returned function with `data` evaluates the product of the
+normal densities for those observations.
+
+with detail number 
+```{python}
+n = sy.Integer(5)
+i = sy.symbols("i", integer=True)
+x = sy.IndexedBase("x")
+
+mu = sy.Symbol("mu", real=True)
+sigma = sy.Symbol("sigma", positive=True)
+
+log_likelihood = sy.Sum(
+    -sy.log(sigma)
+    - sy.log(2 * sy.pi) / 2
+    - (x[i] - mu)**2 / (2 * sigma**2),
+    (i, 1, n),
+)
+
+#expanded_log_likelihood = sy.expand(log_likelihood.function)
+#expanded_log_likelihood
+log_likelihood
+```
+
+To combine terms that repeat over the summation index, sum the expanded
+summand and simplify the result:
+
+```{python}
+# combined_log_likelihood = sy.simplify(
+#     sy.summation(expanded_log_likelihood, (i, 1, n))
+# )
+# combined_log_likelihood
+```
+
+using  abstract number of n 
+```{python}
+n2 = sy.Symbol("n", integer=True, positive=True)
+
+log_likelihood_n = sy.Sum(
+    -sy.log(sigma)
+    - sy.log(2 * sy.pi) / 2
+    - (x[i] - mu)**2 / (2 * sigma**2),
+    (i, 1, n2),
+)
+
+log_likelihood_n
+```

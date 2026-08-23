@@ -1,0 +1,8 @@
+# Pattern Recognition and Machine Learning
+
+Personal study notes and implementations following the structure of
+*Pattern Recognition and Machine Learning*.
+
+## Contents
+
+The chapters are organized according to the book's chapter structure.

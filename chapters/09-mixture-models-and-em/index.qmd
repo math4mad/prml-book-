@@ -1,0 +1,11 @@
+# Mixture Models and EM
+
+This chapter contains notes, derivations, examples, and exercises.
+
+## K-means Clustering
+
+Add chapter notes here.
+
+## Expectation-Maximization
+
+Add mathematical derivations and implementation examples here.
